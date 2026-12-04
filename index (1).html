@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الساعة العالمية المباشرة - الدول العربية وأمريكا</title>
+    <!-- استيراد Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- استيراد خط Tajawal و Cairo من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'Cairo', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        select option, select optgroup {
+            background-color: #0f172a;
+            color: #ffffff;
+            font-weight: 600;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body id="app-body" class="min-h-screen transition-colors duration-1000 flex flex-col items-center justify-between p-4 sm:p-8 bg-slate-900 text-white selection:bg-amber-500 selection:text-white overflow-x-hidden">
+
+    <!-- عناصر إضاءة خلفية جمالية -->
+    <div id="glow-1" class="fixed -top-24 -right-24 w-72 h-72 sm:w-96 sm:h-96 rounded-full blur-3xl opacity-30 pointer-events-none transition-colors duration-1000 bg-indigo-500"></div>
+    <div id="glow-2" class="fixed -bottom-24 -left-24 w-72 h-72 sm:w-96 sm:h-96 rounded-full blur-3xl opacity-30 pointer-events-none transition-colors duration-1000 bg-purple-600"></div>
+
+    <!-- الشريط العلوي: اختيار الدولة ونظام الساعات -->
+    <header class="w-full max-w-2xl flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 z-10 pt-2">
+        <!-- قائمة اختيار الدولة -->
+        <div class="relative flex-1 flex items-center gap-3 bg-white/10 hover:bg-white/15 backdrop-blur-md px-4 py-2.5 rounded-2xl border border-white/20 shadow-sm transition-all">
+            <span id="country-flag" class="text-2xl sm:text-3xl shrink-0 select-none">🇰🇼</span>
+            <div class="flex-1 min-w-0">
+                <label for="city-select" class="block text-[10px] sm:text-xs opacity-75 font-medium">اختر الدولة أو المدينة:</label>
+                <select id="city-select" onchange="changeLocation(this.value)" class="w-full bg-transparent text-white font-bold text-sm sm:text-base focus:outline-none cursor-pointer truncate">
+                    <optgroup label="🇰🇼 الخليج العربي">
+                        <option value="kw" selected>دولة الكويت - مدينة الكويت</option>
+                        <option value="sa">المملكة العربية السعودية - الرياض</option>
+                        <option value="ae">الإمارات العربية المتحدة - دبي</option>
+                        <option value="qa">دولة قطر - الدوحة</option>
+                        <option value="bh">مملكة البحرين - المنامة</option>
+                        <option value="om">سلطنة عُمان - مسقط</option>
+                    </optgroup>
+                    <optgroup label="🌍 باقي الدول العربية">
+                        <option value="iq">جمهورية العراق - بغداد</option>
+                        <option value="jo">المملكة الأردنية الهاشمية - عمّان</option>
+                        <option value="lb">الجمهورية اللبنانية - بيروت</option>
+                        <option value="sy">الجمهورية العربية السورية - دمشق</option>
+                        <option value="ps">دولة فلسطين - القدس</option>
+                        <option value="ye">الجمهورية اليمنية - صنعاء</option>
+                        <option value="eg">جمهورية مصر العربية - القاهرة</option>
+                        <option value="sd">جمهورية السودان - الخرطوم</option>
+                        <option value="ly">دولة ليبيا - طرابلس</option>
+                        <option value="tn">الجمهورية التونسية - تونس</option>
+                        <option value="dz">الجمهورية الجزائرية - الجزائر</option>
+                        <option value="ma">المملكة المغربية - الرباط</option>
+                        <option value="mr">الجمهورية الموريتانية - نواكشوط</option>
+                        <option value="so">جمهورية الصومال - مقديشو</option>
+                        <option value="dj">جمهورية جيبوتي - جيبوتي</option>
+                        <option value="km">جزر القمر - موروني</option>
+                    </optgroup>
+                    <optgroup label="🇺🇸 الولايات المتحدة الأمريكية (حسب التوقيت)">
+                        <option value="us_ny">أمريكا (توقيت الشرق) - نيويورك / واشنطن</option>
+                        <option value="us_chi">أمريكا (التوقيت المركزي) - شيكاغو / تكساس</option>
+                        <option value="us_den">أمريكا (التوقيت الجبلي) - دنفر / كولورادو</option>
+                        <option value="us_la">أمريكا (توقيت المحيط الهادئ) - لوس أنجلوس</option>
+                        <option value="us_ak">أمريكا (توقيت ألاسكا) - أنكوراج</option>
+                        <option value="us_hi">أمريكا (توقيت هاواي) - هونولولو</option>
+                    </optgroup>
+                </select>
+            </div>
+        </div>
+
+        <!-- زر التبديل بين نظام 12 و 24 ساعة -->
+        <button id="format-toggle" onclick="toggleTimeFormat()" class="flex items-center justify-center gap-2 bg-white/15 hover:bg-white/25 active:scale-95 backdrop-blur-md px-4 py-3 rounded-2xl border border-white/20 transition-all duration-200 text-xs sm:text-sm font-bold cursor-pointer shadow-sm shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            <span id="format-label">نظام 12 ساعة</span>
+        </button>
+    </header>
+
+    <!-- شريط اختصارات سريعة لأشهر المدن -->
+    <div class="w-full max-w-2xl z-10 mt-3">
+        <div id="quick-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+            <!-- يتم توليد الأزرار السريعة تلقائياً -->
+        </div>
+    </div>
+
+    <!-- البطاقة الرئيسية للساعة -->
+    <main class="w-full max-w-2xl my-auto py-4 sm:py-6 z-10">
+        <div id="clock-card" class="relative bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl p-6 sm:p-10 shadow-2xl transition-all duration-1000">
+            
+            <!-- لوحة عداد الزوار (تظهر عند إضافة ?admin لأي قيمة أو بدون مفتاح سري) -->
+            <div id="admin-panel" class="hidden mb-6 bg-emerald-500/20 border border-emerald-400/40 rounded-2xl p-4 text-center shadow-lg">
+                <div class="flex items-center justify-center gap-2 text-emerald-300 font-bold text-sm mb-1">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+                    <span>لوحة عداد الزوار</span>
+                </div>
+                <p class="text-xs opacity-85 mb-2">إجمالي عدد الزيارات التي دخلت الرابط:</p>
+                <div id="visitor-count" class="text-3xl font-extrabold text-white tabular-nums">جاري الحساب...</div>
+            </div>
+
+            <!-- اسم الدولة والمنطقة الزمنية المختارة -->
+            <div class="text-center mb-5">
+                <h2 id="selected-title" class="text-xl sm:text-2xl font-extrabold tracking-wide">🇰🇼 دولة الكويت - مدينة الكويت</h2>
+                <span id="timezone-badge" class="inline-block mt-1 text-xs opacity-75 bg-black/20 px-3 py-0.5 rounded-full">Asia/Kuwait</span>
+            </div>
+
+            <!-- شارة حالة الوقت: صباحاً أم مساءً (بليل) -->
+            <div class="flex flex-col items-center justify-center mb-8">
+                <div id="period-badge" class="inline-flex items-center gap-3 px-6 py-2.5 rounded-full bg-indigo-500/30 border border-indigo-300/30 shadow-inner transition-all duration-700">
+                    <span id="period-icon" class="w-7 h-7 flex items-center justify-center"></span>
+                    <span id="period-text" class="text-lg sm:text-2xl font-extrabold tracking-wide">
+                        جاري التحميل...
+                    </span>
+                </div>
+                <p id="period-subtext" class="text-xs sm:text-sm opacity-80 mt-2 font-medium">
+                    --
+                </p>
+            </div>
+
+            <!-- عرض الأرقام: الساعة، الدقيقة، الثانية -->
+            <div dir="ltr" class="grid grid-cols-3 gap-3 sm:gap-5 max-w-lg mx-auto mb-8">
+                
+                <!-- خانة الساعات -->
+                <div class="flex flex-col items-center bg-black/20 backdrop-blur-md rounded-2xl sm:rounded-3xl p-4 sm:p-6 border border-white/10 shadow-lg">
+                    <span id="hours" class="text-4xl sm:text-6xl md:text-7xl font-extrabold tabular-nums tracking-tight leading-none">
+                        --
+                    </span>
+                    <span class="text-xs sm:text-sm font-semibold opacity-75 mt-2 sm:mt-3">ساعة</span>
+                </div>
+
+                <!-- خانة الدقائق -->
+                <div class="flex flex-col items-center bg-black/20 backdrop-blur-md rounded-2xl sm:rounded-3xl p-4 sm:p-6 border border-white/10 shadow-lg">
+                    <span id="minutes" class="text-4xl sm:text-6xl md:text-7xl font-extrabold tabular-nums tracking-tight leading-none">
+                        --
+                    </span>
+                    <span class="text-xs sm:text-sm font-semibold opacity-75 mt-2 sm:mt-3">دقيقة</span>
+                </div>
+
+                <!-- خانة الثواني -->
+                <div class="relative flex flex-col items-center bg-black/25 backdrop-blur-md rounded-2xl sm:rounded-3xl p-4 sm:p-6 border border-white/15 shadow-lg overflow-hidden">
+                    <span id="seconds" class="text-4xl sm:text-6xl md:text-7xl font-extrabold tabular-nums tracking-tight leading-none text-amber-300 transition-colors duration-500">
+                        --
+                    </span>
+                    <span class="text-xs sm:text-sm font-semibold opacity-75 mt-2 sm:mt-3">ثانية</span>
+                    <div class="absolute bottom-0 left-0 right-0 h-1 bg-white/10">
+                        <div id="seconds-bar" class="h-full bg-amber-400 transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- فاصل أنيق -->
+            <div class="w-full h-px bg-gradient-to-r from-transparent via-white/25 to-transparent my-6"></div>
+
+            <!-- قسم التاريخ واليوم -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
+                <!-- اليوم -->
+                <div class="bg-white/5 rounded-2xl p-3 border border-white/10">
+                    <span class="block text-[11px] opacity-70 mb-1">اليوم في المدينة</span>
+                    <span id="day-name" class="text-sm sm:text-base font-bold">--</span>
+                </div>
+
+                <!-- التاريخ الهجري -->
+                <div class="bg-white/5 rounded-2xl p-3 border border-white/10">
+                    <span class="block text-[11px] opacity-70 mb-1">التاريخ الهجري</span>
+                    <span id="hijri-date" class="text-sm sm:text-base font-bold">--</span>
+                </div>
+
+                <!-- التاريخ الميلادي -->
+                <div class="bg-white/5 rounded-2xl p-3 border border-white/10">
+                    <span class="block text-[11px] opacity-70 mb-1">التاريخ الميلادي</span>
+                    <span id="gregorian-date" class="text-sm sm:text-base font-bold">--</span>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- التذييل -->
+    <footer class="w-full max-w-2xl text-center z-10 pb-2">
+        <div class="inline-flex items-center gap-2 text-xs opacity-75 bg-white/5 px-4 py-1.5 rounded-full border border-white/10">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span id="footer-status">مزامنة مباشرة مع التوقيت الرسمي لدولة الكويت</span>
+        </div>
+    </footer>
+
+    <script>
+        const locations = {
+            kw: { name: 'الكويت', full: 'دولة الكويت - مدينة الكويت', flag: '🇰🇼', tz: 'Asia/Kuwait' },
+            sa: { name: 'السعودية', full: 'المملكة العربية السعودية - الرياض', flag: '🇸🇦', tz: 'Asia/Riyadh' },
+            ae: { name: 'الإمارات', full: 'الإمارات العربية المتحدة - دبي', flag: '🇦🇪', tz: 'Asia/Dubai' },
+            qa: { name: 'قطر', full: 'دولة قطر - الدوحة', flag: '🇶🇦', tz: 'Asia/Qatar' },
+            bh: { name: 'البحرين', full: 'مملكة البحرين - المنامة', flag: '🇧🇭', tz: 'Asia/Bahrain' },
+            om: { name: 'عُمان', full: 'سلطنة عُمان - مسقط', flag: '🇴🇲', tz: 'Asia/Muscat' },
+            iq: { name: 'العراق', full: 'جمهورية العراق - بغداد', flag: '🇮🇶', tz: 'Asia/Baghdad' },
+            jo: { name: 'الأردن', full: 'المملكة الأردنية الهاشمية - عمّان', flag: '🇯🇴', tz: 'Asia/Amman' },
+            lb: { name: 'لبنان', full: 'الجمهورية اللبنانية - بيروت', flag: '🇱🇧', tz: 'Asia/Beirut' },
+            sy: { name: 'سوريا', full: 'الجمهورية العربية السورية - دمشق', flag: '🇸🇾', tz: 'Asia/Damascus' },
+            ps: { name: 'فلسطين', full: 'دولة فلسطين - القدس', flag: '🇵🇸', tz: 'Asia/Jerusalem' },
+            ye: { name: 'اليمن', full: 'الجمهورية اليمنية - صنعاء', flag: '🇾🇪', tz: 'Asia/Aden' },
+            eg: { name: 'مصر', full: 'جمهورية مصر العربية - القاهرة', flag: '🇪🇬', tz: 'Africa/Cairo' },
+            sd: { name: 'السودان', full: 'جمهورية السودان - الخرطوم', flag: '🇸🇩', tz: 'Africa/Khartoum' },
+            ly: { name: 'ليبيا', full: 'دولة ليبيا - طرابلس', flag: '🇱🇾', tz: 'Africa/Tripoli' },
+            tn: { name: 'تونس', full: 'الجمهورية التونسية - تونس', flag: '🇹🇳', tz: 'Africa/Tunis' },
+            dz: { name: 'الجزائر', full: 'الجمهورية الجزائرية - الجزائر', flag: '🇩🇿', tz: 'Africa/Algiers' },
+            ma: { name: 'المغرب', full: 'المملكة المغربية - الرباط', flag: '🇲🇦', tz: 'Africa/Casablanca' },
+            mr: { name: 'موريتانيا', full: 'الجمهورية الموريتانية - نواكشوط', flag: '🇲🇷', tz: 'Africa/Nouakchott' },
+            so: { name: 'الصومال', full: 'جمهورية الصومال - مقديشو', flag: '🇸🇴', tz: 'Africa/Mogadishu' },
+            dj: { name: 'جيبوتي', full: 'جمهورية جيبوتي - جيبوتي', flag: '🇩🇯', tz: 'Africa/Djibouti' },
+            km: { name: 'جزر القمر', full: 'جزر القمر - موروني', flag: '🇰🇲', tz: 'Indian/Comoro' },
+            us_ny: { name: 'نيويورك 🇺🇸', full: 'الولايات المتحدة (الشرق) - نيويورك', flag: '🇺🇸', tz: 'America/New_York' },
+            us_chi: { name: 'شيكاغو 🇺🇸', full: 'الولايات المتحدة (الوسط) - شيكاغو', flag: '🇺🇸', tz: 'America/Chicago' },
+            us_den: { name: 'دنفر 🇺🇸', full: 'الولايات المتحدة (الجبلي) - دنفر', flag: '🇺🇸', tz: 'America/Denver' },
+            us_la: { name: 'لوس أنجلوس 🇺🇸', full: 'الولايات المتحدة (الغرب) - لوس أنجلوس', flag: '🇺🇸', tz: 'America/Los_Angeles' },
+            us_ak: { name: 'ألاسكا 🇺🇸', full: 'الولايات المتحدة (ألاسكا) - أنكوراج', flag: '🇺🇸', tz: 'America/Anchorage' },
+            us_hi: { name: 'هاواي 🇺🇸', full: 'الولايات المتحدة (هاواي) - هونولولو', flag: '🇺🇸', tz: 'Pacific/Honolulu' }
+        };
+
+        const quickKeys = ['kw', 'sa', 'ae', 'eg', 'jo', 'ma', 'us_ny', 'us_la'];
+
+        let currentLocKey = 'kw';
+        let is12HourFormat = true;
+        let currentThemeMode = null;
+
+        const sunSVG = `
+            <svg class="w-7 h-7 text-amber-300 animate-[spin_20s_linear_infinite]" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2.25a.75.75 0 01.75.75v2.25a.75.75 0 01-1.5 0V3a.75.75 0 01.75-.75zM7.5 12a4.5 4.5 0 119 0 4.5 4.5 0 01-9 0zM18.894 6.166a.75.75 0 00-1.06-1.06l-1.591 1.59a.75.75 0 101.06 1.061l1.591-1.59zM21.75 12a.75.75 0 01-.75.75h-2.25a.75.75 0 010-1.5H21a.75.75 0 01.75.75zM17.834 18.894a.75.75 0 001.06-1.06l-1.59-1.591a.75.75 0 10-1.061 1.06l1.59 1.591zM12 18a.75.75 0 01.75.75V21a.75.75 0 01-1.5 0v-2.25A.75.75 0 0112 18zM7.758 17.303a.75.75 0 00-1.061-1.06l-1.591 1.59a.75.75 0 001.06 1.061l1.591-1.59zM6 12a.75.75 0 01-.75.75H3a.75.75 0 010-1.5h2.25A.75.75 0 016 12zM6.697 7.757a.75.75 0 001.06-1.06l-1.59-1.591a.75.75 0 00-1.061 1.06l1.59 1.591z" />
+            </svg>
+        `;
+
+        const moonSVG = `
+            <svg class="w-7 h-7 text-indigo-200" fill="currentColor" viewBox="0 0 24 24">
+                <path fill-rule="evenodd" d="M9.528 1.718a.75.75 0 01.162.819A8.97 8.97 0 009 6a9 9 0 009 9 8.97 8.97 0 003.463-.69.75.75 0 01.981.98 10.503 10.503 0 01-9.694 6.46c-5.799 0-10.5-4.701-10.5-10.5 0-4.368 2.667-8.112 6.46-9.694a.75.75 0 01.818.162z" clip-rule="evenodd" />
+            </svg>
+        `;
+
+        // عداد الزوار بدون قيود حماية أو كلمة سر
+        async function initVisitorTracker() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const showPanel = urlParams.has('admin') || urlParams.has('stats');
+            const adminPanel = document.getElementById('admin-panel');
+            const countDisplay = document.getElementById('visitor-count');
+
+            const siteSlug = (window.location.hostname || 'kw-world-clock').replace(/[^a-zA-Z0-9]/g, '-');
+            const apiUrl = showPanel
+                ? `https://api.counterapi.dev/v1/${siteSlug}/visits`
+                : `https://api.counterapi.dev/v1/${siteSlug}/visits/up`;
+
+            if (showPanel) {
+                adminPanel.classList.remove('hidden');
+            }
+
+            try {
+                const res = await fetch(apiUrl);
+                const data = await res.json();
+                if (showPanel && data && typeof data.count !== 'undefined') {
+                    countDisplay.textContent = `${data.count.toLocaleString('en-US')} زيارة`;
+                }
+            } catch (err) {
+                if (showPanel) {
+                    countDisplay.textContent = '0 زيارة (بانتظار أول زائر)';
+                }
+            }
+        }
+
+        function renderQuickPills() {
+            const container = document.getElementById('quick-pills');
+            container.innerHTML = '';
+            quickKeys.forEach(key => {
+                const loc = locations[key];
+                const isActive = key === currentLocKey;
+                const btn = document.createElement('button');
+                btn.onclick = () => changeLocation(key);
+                btn.className = isActive
+                    ? 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-slate-900 shadow-md transition-all shrink-0 cursor-pointer'
+                    : 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/10 hover:bg-white/20 text-white border border-white/15 transition-all shrink-0 cursor-pointer';
+                btn.textContent = `${loc.flag} ${loc.name}`;
+                container.appendChild(btn);
+            });
+        }
+
+        function changeLocation(key) {
+            if (!locations[key]) return;
+            currentLocKey = key;
+            const loc = locations[key];
+            
+            document.getElementById('city-select').value = key;
+            document.getElementById('country-flag').textContent = loc.flag;
+            document.getElementById('selected-title').textContent = `${loc.flag} ${loc.full}`;
+            document.getElementById('timezone-badge').textContent = loc.tz;
+            document.getElementById('footer-status').textContent = `مزامنة مباشرة مع التوقيت الرسمي: ${loc.full}`;
+            
+            renderQuickPills();
+            updateClock();
+        }
+
+        function toggleTimeFormat() {
+            is12HourFormat = !is12HourFormat;
+            const label = document.getElementById('format-label');
+            label.textContent = is12HourFormat ? 'نظام 12 ساعة' : 'نظام 24 ساعة';
+            updateClock();
+        }
+
+        function applyVisualTheme(isMorning, hour24) {
+            const body = document.getElementById('app-body');
+            const glow1 = document.getElementById('glow-1');
+            const glow2 = document.getElementById('glow-2');
+            const periodBadge = document.getElementById('period-badge');
+            const periodIcon = document.getElementById('period-icon');
+            const periodText = document.getElementById('period-text');
+            const periodSubtext = document.getElementById('period-subtext');
+            const secondsEl = document.getElementById('seconds');
+            const secondsBar = document.getElementById('seconds-bar');
+
+            let subDescription = '';
+            if (hour24 >= 5 && hour24 < 12) {
+                subDescription = 'فترة الصباح (نهار)';
+            } else if (hour24 >= 12 && hour24 < 17) {
+                subDescription = 'فترة الظهيرة والعصر (نهار)';
+            } else if (hour24 >= 17 && hour24 < 20) {
+                subDescription = 'فترة المغرب وبداية المساء';
+            } else {
+                subDescription = 'فترة الليل (بليل)';
+            }
+            periodSubtext.textContent = subDescription;
+
+            if (isMorning) {
+                const isDaylight = hour24 >= 6 && hour24 < 12;
+                periodText.textContent = 'الوقت الآن: صباحاً (ص)';
+                
+                if (isDaylight) {
+                    if (currentThemeMode !== 'day-morning') {
+                        currentThemeMode = 'day-morning';
+                        body.className = 'min-h-screen transition-colors duration-1000 flex flex-col items-center justify-between p-4 sm:p-8 bg-gradient-to-br from-sky-600 via-blue-700 to-cyan-800 text-white selection:bg-amber-500 selection:text-white overflow-x-hidden';
+                        glow1.className = 'fixed -top-24 -right-24 w-72 h-72 sm:w-96 sm:h-96 rounded-full blur-3xl opacity-40 pointer-events-none transition-colors duration-1000 bg-amber-300';
+                        glow2.className = 'fixed -bottom-24 -left-24 w-72 h-72 sm:w-96 sm:h-96 rounded-full blur-3xl opacity-35 pointer-events-none transition-colors duration-1000 bg-sky-300';
+                        periodBadge.className = 'inline-flex items-center gap-3 px-6 py-2.5 rounded-full bg-amber-400/25 border border-amber-200/40 shadow-lg transition-all duration-700';
+                        periodIcon.innerHTML = sunSVG;
+                        secondsEl.className = 'text-4xl sm:text-6xl md:text-7xl font-extrabold tabular-nums tracking-tight leading-none text-amber-300 transition-colors duration-500';
+                        secondsBar.className = 'h-full bg-amber-300 transition-all duration-300';
+                    }
+                } else {
+                    if (currentThemeMode !== 'dawn-morning') {
+                        currentThemeMode = 'dawn-morning';
+                        body.className = 'min-h-screen transition-colors duration-1000 flex flex-col items-center justify-between p-4 sm:p-8 bg-gradient-to-br from-slate-900 via-indigo-950 to-sky-950 text-white selection:bg-amber-500 selection:text-white overflow-x-hidden';
+                        glow1.className = 'fixed -top-24 -right-24 w-72 h-72 sm:w-96 sm:h-96 rounded-full blur-3xl opacity-30 pointer-events-none transition-colors duration-1000 bg-sky-500';
+                        glow2.className = 'fixed -bottom-24 -left-24 w-72 h-72 sm:w-96 sm:h-96 rounded-full blur-3xl opacity-30 pointer-events-none transition-colors duration-1000 bg-indigo-500';
+                        periodBadge.className = 'inline-flex items-center gap-3 px-6 py-2.5 rounded-full bg-sky-500/25 border border-sky-300/30 shadow-lg transition-all duration-700';
+                        periodIcon.innerHTML = moonSVG;
+                        secondsEl.className = 'text-4xl sm:text-6xl md:text-7xl font-extrabold tabular-nums tracking-tight leading-none text-sky-300 transition-colors duration-500';
+                        secondsBar.className = 'h-full bg-sky-400 transition-all duration-300';
+                    }
+                }
+            } else {
+                const isAfternoon = hour24 >= 12 && hour24 < 18;
+                periodText.textContent = hour24 >= 18 ? 'الوقت الآن: مساءً / بليل (م)' : 'الوقت الآن: مساءً (م)';
+
+                if (isAfternoon) {
+                    if (currentThemeMode !== 'afternoon-evening') {
+                        currentThemeMode = 'afternoon-evening';
+                        body.className = 'min-h-screen transition-colors duration-1000 flex flex-col items-center justify-between p-4 sm:p-8 bg-gradient-to-br from-blue-700 via-indigo-800 to-slate-900 text-white selection:bg-amber-500 selection:text-white overflow-x-hidden';
+                        glow1.className = 'fixed -top-24 -right-24 w-72 h-72 sm:w-96 sm:h-96 rounded-full blur-3xl opacity-35 pointer-events-none transition-colors duration-1000 bg-amber-400';
+                        glow2.className = 'fixed -bottom-24 -left-24 w-72 h-72 sm:w-96 sm:h-96 rounded-full blur-3xl opacity-30 pointer-events-none transition-colors duration-1000 bg-blue-400';
+                        periodBadge.className = 'inline-flex items-center gap-3 px-6 py-2.5 rounded-full bg-amber-500/25 border border-amber-300/35 shadow-lg transition-all duration-700';
+                        periodIcon.innerHTML = sunSVG;
+                        secondsEl.className = 'text-4xl sm:text-6xl md:text-7xl font-extrabold tabular-nums tracking-tight leading-none text-amber-300 transition-colors duration-500';
+                        secondsBar.className = 'h-full bg-amber-400 transition-all duration-300';
+                    }
+                } else {
+                    if (currentThemeMode !== 'night-evening') {
+                        currentThemeMode = 'night-evening';
+                        body.className = 'min-h-screen transition-colors duration-1000 flex flex-col items-center justify-between p-4 sm:p-8 bg-gradient-to-br from-slate-950 via-indigo-950 to-purple-950 text-white selection:bg-indigo-500 selection:text-white overflow-x-hidden';
+                        glow1.className = 'fixed -top-24 -right-24 w-72 h-72 sm:w-96 sm:h-96 rounded-full blur-3xl opacity-30 pointer-events-none transition-colors duration-1000 bg-indigo-500';
+                        glow2.className = 'fixed -bottom-24 -left-24 w-72 h-72 sm:w-96 sm:h-96 rounded-full blur-3xl opacity-30 pointer-events-none transition-colors duration-1000 bg-purple-600';
+                        periodBadge.className = 'inline-flex items-center gap-3 px-6 py-2.5 rounded-full bg-indigo-500/30 border border-indigo-300/30 shadow-lg transition-all duration-700';
+                        periodIcon.innerHTML = moonSVG;
+                        secondsEl.className = 'text-4xl sm:text-6xl md:text-7xl font-extrabold tabular-nums tracking-tight leading-none text-indigo-300 transition-colors duration-500';
+                        secondsBar.className = 'h-full bg-indigo-400 transition-all duration-300';
+                    }
+                }
+            }
+        }
+
+        function updateClock() {
+            try {
+                const now = new Date();
+                const timeZone = locations[currentLocKey].tz;
+
+                const timeFormatter = new Intl.DateTimeFormat('en-US', {
+                    timeZone: timeZone,
+                    hour12: false,
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit'
+                });
+
+                const parts = timeFormatter.formatToParts(now);
+                let hour24 = parseInt(parts.find(p => p.type === 'hour').value, 10);
+                if (hour24 === 24) hour24 = 0;
+                
+                const minute = parts.find(p => p.type === 'minute').value;
+                const second = parts.find(p => p.type === 'second').value;
+
+                const isMorning = hour24 < 12;
+
+                let displayHour = hour24;
+                if (is12HourFormat) {
+                    displayHour = hour24 % 12;
+                    displayHour = displayHour === 0 ? 12 : displayHour;
+                }
+
+                const formattedHour = String(displayHour).padStart(2, '0');
+                
+                document.getElementById('hours').textContent = formattedHour;
+                document.getElementById('minutes').textContent = minute;
+                document.getElementById('seconds').textContent = second;
+
+                const secPercent = (parseInt(second, 10) / 60) * 100;
+                document.getElementById('seconds-bar').style.width = `${secPercent}%`;
+
+                applyVisualTheme(isMorning, hour24);
+
+                const dayFormatter = new Intl.DateTimeFormat('ar-KW', {
+                    timeZone: timeZone,
+                    weekday: 'long'
+                });
+                document.getElementById('day-name').textContent = dayFormatter.format(now);
+
+                const gregorianFormatter = new Intl.DateTimeFormat('ar-KW', {
+                    timeZone: timeZone,
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric'
+                });
+                document.getElementById('gregorian-date').textContent = gregorianFormatter.format(now);
+
+                const hijriFormatter = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura', {
+                    timeZone: timeZone,
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric'
+                });
+                document.getElementById('hijri-date').textContent = hijriFormatter.format(now);
+
+            } catch (error) {
+                console.error("حدث خطأ أثناء تحديث التوقيت:", error);
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            initVisitorTracker();
+            renderQuickPills();
+            updateClock();
+            setInterval(updateClock, 250);
+        });
+    </script>
+</body>
+</html>
